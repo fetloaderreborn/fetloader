@@ -7,7 +7,7 @@
 ### A simple CS:GO cheats loader written in AHK.
 
 ## Screenshots
-![Dark](https://fetloader.ml/dark.png) ![Light](https://fetloader.ml/light.png)
+![Light](https://fetloader.ml/light.png)
 
 
 ## Features
