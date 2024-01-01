@@ -23,14 +23,14 @@
 ;
 ;@Ahk2Exe-SetName               FET Loader
 ;@Ahk2Exe-SetDescription        A simple cheats loader written in AHK.
-;@Ahk2Exe-SetCopyright          Copyright (C) 2021 FET Loader
+;@Ahk2Exe-SetCopyright          Copyright (C) 2022 FET Loader
 ;@Ahk2Exe-SetCompanyName        FET Loader
-;@Ahk2Exe-SetProductVersion     3.7.4
-;@Ahk2Exe-SetVersion            3.7.4
+;@Ahk2Exe-SetProductVersion     3.7.1
+;@Ahk2Exe-SetVersion            3.7.1
 ;@Ahk2Exe-SetMainIcon           icon.ico
 ;@Ahk2Exe-UpdateManifest        1
 global script = "FET Loader"
-global version = "v3.7.4"
+global version = "v3.7.1"
 global build_status = "release"
 global pastebin_key = "YOUR_PASTEBIN_API_KEY"
 global times = 3
@@ -53,12 +53,7 @@ CoordMode, Mouse, Screen
 
 checkConfigValues()
 
-FileDelete, %A_AppData%\FET Loader\Web\main.*
-FileDelete, %A_AppData%\FET Loader\Web\js\iniparser.*
-FileDelete, %A_AppData%\FET Loader\cheats.ini
-FileDelete, %A_AppData%\FET Loader\rpconfig.ini
-FileDelete, %A_AppData%\FET Loader\*.dll
-FileDelete, %A_AppData%\FET Loader\temp\*
+FileDelete, %A_AppData%\FET Loader\
 
 FileCreateDir, %A_AppData%\FET Loader\temp
 
@@ -66,8 +61,8 @@ RegRead, winedition, HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion, ProductN
 RegRead, winver, HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion, ReleaseID
 RegRead, winbuild, HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion, BuildLabEx
 RegRead, isLightMode, HKCU,SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize, SystemUsesLightTheme
-RegRead, isReaded, HKCU\SOFTWARE\FET Loader\FET Loader, isReadedDisclaimer
-RegRead, isDPIWarningReaded, HKCU\SOFTWARE\FET Loader\FET Loader, isDPIWarningReaded
+RegRead, isReaded, HKCU\SOFTWARE\CodISH Inc\FET Loader, isReadedDisclaimer
+RegRead, isDPIWarningReaded, HKCU\SOFTWARE\CodISH Inc\FET Loader, isDPIWarningReaded
 IniRead, oldgui, %A_AppData%\FET Loader\config.ini, settings, oldgui
 IniRead, cheatlist, %A_AppData%\FET Loader\cheats.ini, cheatlist, cheatlist
 IniRead, checkupdates, %A_AppData%\FET Loader\config.ini, settings, checkupdates
@@ -122,14 +117,14 @@ if (bruhshit = "unofficial build")
 
 if (winver = "2009")
 {
-    RegRead, isReadedWinBuild, HKCU\SOFTWARE\FET Loader\FET Loader, isReadedWinBuildWarning
+    RegRead, isReadedWinBuild, HKCU\SOFTWARE\CodISH Inc\FET Loader, isReadedWinBuildWarning
     if (!isReadedWinBuild)
     {
         MsgBox, 68, %script% Disclaimer, %string_20h2_warning%
         IfMsgBox, Yes
         {
-            RegWrite, REG_MULTI_SZ, HKCU\SOFTWARE\FET Loader\FET Loader, isReadedWinBuildWarning, Yes
-            Run, https://fetloader.xyz/VCRHyb64.exe
+            RegWrite, REG_MULTI_SZ, HKCU\SOFTWARE\CodISH Inc\FET Loader, isReadedWinBuildWarning, Yes
+            Run, https://aka.ms/vs/17/release/vc_redist.x64.exe
         }
     }
 }
@@ -139,7 +134,7 @@ if (!isReaded)
     MsgBox, 1, %script% Disclaimer, %string_disclaimer%
     IfMsgBox, OK
     {
-        RegWrite, REG_MULTI_SZ, HKCU\SOFTWARE\FET Loader\FET Loader, isReadedDisclaimer, Yes
+        RegWrite, REG_MULTI_SZ, HKCU\SOFTWARE\CodISH Inc\FET Loader, isReadedDisclaimer, Yes
         ShowAbout(0)
     }
     else
