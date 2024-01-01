@@ -60,16 +60,16 @@ Inject(neutron, event)
         Logging(1,"Trying to run "  A_AppData  "\FET Loader\" event ".exe")
     }
 
-    Process, Wait, csgo.exe, 1
+    Process, Wait, cs2.exe, 1
     PID = %ErrorLevel%
 
     if (PID == 0)
     {
-        Logging(2,"csgo process not found. promting to start.")
+        Logging(2,"cs2 process not found. promting to start.")
         MsgBox, 4, %script%, %string_pid0%
         IfMsgBox, Yes
         try {
-            Logging(1,"Starting csgo...")
+            Logging(1,"Starting cs2...")
             Run, steam://run/730
             Return
         } catch e {
