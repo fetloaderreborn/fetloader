@@ -5,7 +5,7 @@
 [![Discord](https://img.shields.io/discord/837540892411691008?label=discord&style=flat-square)](https://discord.gg/bSgZxY3rQm)
 [![Latest version](https://img.shields.io/github/v/release/fetloader/fetloader?label=latest%20version&style=flat-square)](https://github.com/fetloader/fetloader/releases/latest)
 [![License](https://img.shields.io/github/license/fetloader/fetloader?style=flat-square)](https://github.com/fetloader/fetloader/blob/main/LICENSE)
-### A simple CS:GO cheats loader written in AHK.
+### A simple CS2 cheats loader written in AHK.
 
 ## Screenshots
 ![Dark](https://fetloader.ml/dark.png) ![Light](https://fetloader.ml/light.png)
